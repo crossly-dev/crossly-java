@@ -15,13 +15,14 @@ public class ListListings {
     ListingsApi listings = crossly.api(ListingsApi::new);
 
     try {
-      // One page, the plain generated call: (page, limit, platform, status, sku, updatedSince, kind, tag, stillLive).
-      ListListingsResponse first = crossly.call(() -> listings.listListings(1, 25, null, null, null, null, null, null, null));
+      // One page, the plain generated call: a request builder. Set only the parameters you need; a filter the API
+      // adds later is one more setter, not a new argument.
+      ListListingsResponse first = crossly.call(() -> listings.listListings().page(1).limit(25).execute());
       System.out.println("first page: " + first.getData().size() + " listings");
 
       // Every page, lazily.
       Iterable<ListListingsItem> all = crossly.paginate(
-          (page, limit) -> listings.listListings(page, limit, null, null, null, null, null, null, null),
+          (page, limit) -> listings.listListings().page(page).limit(limit).execute(),
           ListListingsResponse::getData);
       for (ListListingsItem item : all) {
         System.out.println(item.getId() + "  " + item.getStatus() + "  " + item.getTitle());

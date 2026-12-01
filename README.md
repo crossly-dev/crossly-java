@@ -43,9 +43,9 @@ Crossly crossly = Crossly.builder().token(System.getenv("CROSSLY_TOKEN")).build(
 ListingsApi listings = crossly.api(ListingsApi::new);
 
 // Every listing, page by page as the loop reaches it.
-// listListings(page, limit, platform, status, sku, updatedSince, kind, tag, stillLive)
+// Every call is a request builder: required parameters in the call, optional ones as setters, then execute().
 Iterable<ListListingsItem> all = crossly.paginate(
-    (page, limit) -> listings.listListings(page, limit, null, null, null, null, null, null, null),
+    (page, limit) -> listings.listListings().page(page).limit(limit).execute(),
     ListListingsResponse::getData);
 for (ListListingsItem item : all) {
   System.out.println(item.getId() + " " + item.getTitle() + " " + item.getStatus());
